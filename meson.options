@@ -1,0 +1,2 @@
+option('fpf_debug_log', type : 'boolean', value : false)
+option('fpf_buffer_size', type : 'integer', value : 4096)

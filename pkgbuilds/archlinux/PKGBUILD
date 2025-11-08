@@ -1,0 +1,26 @@
+pkgname=fpf
+pkgver=1.0.0
+pkgrel=1
+arch=(x86_64 aarch64)
+
+depends=(glibc)
+makedepends=(meson ninja jq)
+checkdepends=()
+optdepends=()
+
+prepare() {
+    meson setup builddir "${startdir}/../.." --reconfigure --prefix=/usr -Dbuildtype=debugoptimized
+}
+
+pkgver() {
+    cd "${srcdir}"
+    meson introspect builddir --projectinfo | jq -r .version
+}
+
+build() {
+    meson compile -C builddir
+}
+
+package() {
+    meson install -C builddir --destdir "${pkgdir}"
+}
